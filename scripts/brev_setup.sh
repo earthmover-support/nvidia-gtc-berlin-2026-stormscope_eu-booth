@@ -55,7 +55,7 @@ nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
 # has no GPU.
 driver=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1 | cut -d. -f1)
 [ "$driver" -ge 580 ] 2>/dev/null \
-    || die "NVIDIA driver $driver is too old for the CUDA 13.2 container; pick another provider (e.g. Nebius)"
+    || die "NVIDIA driver $driver is too old for the CUDA 13.2 container; pick another provider (see docs/BREV.md)"
 command -v docker >/dev/null || die "docker not found; use VM Mode"
 $SUDO docker compose version >/dev/null 2>&1 || die "docker compose plugin not found"
 $SUDO docker info --format '{{json .Runtimes}}' | grep -q nvidia \
