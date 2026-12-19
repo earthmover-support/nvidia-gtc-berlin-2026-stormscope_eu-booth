@@ -29,7 +29,7 @@ In the [Brev Console](https://brev.nvidia.com), open **Launchables → Create La
 |---|---|
 | Software configuration | **VM Mode**, Jupyter off. Setup script: paste the full contents of `scripts/brev_setup.sh`. |
 | Source | **I don't have any code files.** The setup script clones the repo itself, to a fixed path. |
-| Default hardware configuration | 1x **H200 on Nebius** (`gpu-h200-sxm.1gpu-16vcpu-200gb`, driver 580 with CUDA forward compatibility, 256 GiB disk, any location). It should keep up with every 10-min FCI slot (per-step time not measured yet) and was in stock when the L40S was not. Cheaper: 1x L40S on Nebius (`gpu-l40s-d.1gpu-16vcpu-96gb`, eu-north1 only, often out of stock). Any GPU with BF16, 16 GB or more, and NVIDIA driver 580 or newer works; the NGC 26.08 container needs CUDA 13.2. Avoid Crusoe's L40S (driver 565, no CDI spec). **Recommended for the lowest latency: a B200**, as used at the GTC Berlin booth. |
+| Default hardware configuration | 1x **H100 80GB on Hyperstack** via Shadeform (`hyperstack_H100`, PCIe, 28 CPUs, 180 GB RAM, fixed 850 GB SSD, $3.24/hr, no stop/start). Driver version and per-step time not checked yet. Brev dropped Nebius as a provider in December 2026, so the earlier default (1x H200 on Nebius) and the Nebius L40S no longer deploy. A 1x H200 is no longer offered on Brev (only 8x on Shadeform), and Europe has no H100 or H200; EU alternatives are an RTX PRO 6000 96GB or an L40S on AWS. Any GPU with BF16, 16 GB or more, and NVIDIA driver 580 or newer works; the NGC 26.08 container needs CUDA 13.2. Avoid Crusoe's L40S (driver 565, no CDI spec). **Recommended for the lowest latency: a B200**, as used at the GTC Berlin booth. |
 | Network | Nothing to expose. The pipeline only makes outgoing connections. |
 | Launch parameters | The setup values below. |
 
@@ -52,7 +52,7 @@ launchable itself.
 
 Deploy the launchable and fill in the setup values. If the Console says **"This instance
 type is currently out of stock"**, open **Compute → Change compute** and pick another GPU
-(see the hardware row above). The Nebius L40S exists only in eu-north1 and often runs out. `brev launch <launchable-id>` from the CLI reports the same
+(see the hardware row above). `brev launch <launchable-id>` from the CLI reports the same
 condition only as `Internal Server Error`, so deploy from the Console when it fails.
 
 The setup log ends with
